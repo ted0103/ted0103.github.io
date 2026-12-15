@@ -49,6 +49,7 @@ export async function getProjects() {
     if (!entry) throw new Error(`Missing project content for ${config.slug}`);
     return {
       ...entry.data,
+      liveUrl: entry.data.liveUrl === `${site.url}/` ? '/' : entry.data.liveUrl,
       entry,
       github: await metadataFor(config),
       showSource: config.showSource && entry.data.sourceVisibility === 'public',

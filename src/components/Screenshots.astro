@@ -1,0 +1,272 @@
+---
+import Icon from './Icon.astro';
+---
+
+<dialog class="viewer" aria-label="Project screenshots">
+  <div class="viewer-tools">
+    <button type="button" aria-label="Previous screenshot" class="previous">
+      <Icon name="back" />
+    </button>
+    <span role="status" class="mono"></span>
+    <button type="button" aria-label="Next screenshot" class="next">
+      <Icon name="next" />
+    </button>
+    <button type="button" aria-label="Close screenshots" class="close">
+      <Icon name="plus" size={24} />
+    </button>
+  </div>
+  <div class="viewer-scroll">
+    <button type="button" aria-label="Zoom in" class="zoom">
+      <img alt="" />
+    </button>
+  </div>
+  <p class="zoom-hint mono" aria-hidden="true">
+    Tap image to zoom
+  </p>
+</dialog>
+
+<script>
+  import { play, motion, stop } from '../scripts/motion';
+  const viewer = document.querySelector<HTMLDialogElement>('dialog.viewer');
+  const shots = [...document.querySelectorAll<HTMLImageElement>('.case-art img, .case-capture img')];
+
+  if (viewer && viewer.showModal && shots.length) {
+    const count = viewer.querySelector<HTMLElement>('[role=status]')!;
+    const previous = viewer.querySelector<HTMLButtonElement>('.previous')!;
+    const next = viewer.querySelector<HTMLButtonElement>('.next')!;
+    const panel = viewer.querySelector<HTMLElement>('.viewer-scroll')!;
+    const help = viewer.querySelector<HTMLElement>('.zoom-hint')!;
+    const zoom = viewer.querySelector<HTMLButtonElement>('.zoom')!;
+    const image = zoom.querySelector('img')!;
+    let index = 0;
+
+    const setZoom = (large: boolean) => {
+      stop(image);
+      zoom.setAttribute('aria-label', large ? 'Zoom out' : 'Zoom in');
+      const action = matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click';
+      help.textContent = action + ' image to zoom ' + (large ? 'out' : 'in');
+      panel.classList.toggle('magnified', large);
+      panel.scrollTo(
+        (panel.scrollWidth - panel.clientWidth) / 2,
+        (panel.scrollHeight - panel.clientHeight) / 2,
+      );
+    };
+    const show = (position: number) => {
+      const direction = Math.sign(position - index);
+      index = (position + shots.length) % shots.length;
+      const shot = shots[index];
+      image.src = shot.src;
+      image.alt = shot.alt;
+      image.width = Number(shot.getAttribute('width'));
+      image.height = Number(shot.getAttribute('height'));
+      count.textContent = `${index + 1} / ${shots.length}`;
+      setZoom(false);
+      if (viewer.open && direction) {
+        play(
+          image,
+          [
+            { opacity: 0.3, transform: `translateX(${direction * 34}px) scale(.985)` },
+            { opacity: 1, transform: 'none' },
+          ],
+          285,
+        );
+      }
+    };
+    shots.forEach((shot, position) => {
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'expand';
+      trigger.setAttribute('aria-label', 'Enlarge ' + shot.alt);
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      shot.replaceWith(trigger);
+      trigger.append(shot);
+      trigger.addEventListener('click', () => {
+        show(position);
+        viewer.showModal();
+      });
+    });
+    previous.hidden = next.hidden = shots.length === 1;
+    previous.addEventListener('click', () => show(index - 1));
+    next.addEventListener('click', () => show(index + 1));
+    viewer.querySelector('.close')?.addEventListener('click', () => viewer.close());
+    zoom.addEventListener('click', () => {
+      const before = image.getBoundingClientRect();
+      setZoom(!panel.classList.contains('magnified'));
+      if (!motion.matches) return;
+      const after = image.getBoundingClientRect();
+      // The dialog itself stays centred. Zoom the image around its centre, even after panning.
+      const x = before.left + before.width / 2 - after.left - after.width / 2;
+      const y = before.top + before.height / 2 - after.top - after.height / 2;
+      // A fitted image can have empty space at the sides. Its height always fits the content.
+      const scale = before.height / after.height;
+      play(image, [{ transform: `translate(${x}px,${y}px) scale(${scale})` }, { transform: 'none' }], 310);
+    });
+    viewer.addEventListener('click', (event) => {
+      if (event.target === viewer || event.target === panel) viewer.close();
+    });
+    viewer.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const direction = event.key === 'ArrowRight' ? 1 : -1;
+      if (panel.classList.contains('magnified')) panel.scrollBy(80 * direction, 0);
+      else show(index + direction);
+    });
+  }
+</script>
+
+<style is:global>
+  .case-art::before {
+    z-index: 1;
+    pointer-events: none;
+  }
+  .expand {
+    display: block;
+    width: 100%;
+    position: relative;
+    cursor: zoom-in;
+  }
+  .expand::after {
+    content: '+';
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    color: var(--ink);
+    background: var(--paper);
+    display: grid;
+    place-items: center;
+    width: 33px;
+    height: 33px;
+    font:
+      500 1.4rem/1 Inter,
+      sans-serif;
+    border-radius: 50%;
+    border: 1.5px solid;
+    box-shadow: 1px 2px var(--ink);
+    transition: background 0.18s;
+  }
+  .expand:hover::after {
+    background: var(--yellow);
+  }
+  html:has(.viewer[open]) {
+    overflow: hidden;
+  }
+  .viewer {
+    width: fit-content;
+    max-width: 96vw;
+    max-height: 96dvh;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: white;
+  }
+  .viewer::backdrop {
+    background: #12130ff2;
+  }
+  .viewer-tools {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 0 0 10px;
+    padding: 5px;
+    position: relative;
+  }
+  .viewer-tools button {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #fff8;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .viewer-tools button:hover {
+    background: var(--blue);
+  }
+  .viewer .close {
+    position: absolute;
+    right: 7px;
+    rotate: 45deg;
+  }
+  .viewer-scroll {
+    display: flex;
+    flex-direction: column;
+    width: min(94vw, 1280px);
+    height: calc(94dvh - 100px);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .zoom {
+    display: block;
+    flex: none;
+    margin-block: auto;
+    width: 100%;
+    cursor: zoom-in;
+  }
+  .zoom img {
+    width: 100%;
+    max-height: calc(94dvh - 100px);
+    object-fit: contain;
+  }
+  .magnified .zoom {
+    width: max(150%, 1280px);
+    height: auto;
+    cursor: zoom-out;
+  }
+  .magnified img {
+    max-height: none;
+  }
+  .viewer .zoom-hint {
+    text-align: center;
+    color: white;
+    margin-top: 13px;
+    font-size: 0.73rem;
+  }
+  .viewer :focus-visible {
+    outline-color: var(--yellow);
+    outline-offset: -3px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .viewer,
+    .viewer::backdrop {
+      transition:
+        opacity 0.2s,
+        display 0.2s allow-discrete,
+        overlay 0.2s allow-discrete;
+    }
+    .viewer[open] {
+      animation: inspect 0.32s var(--out);
+    }
+    .viewer:not([open]),
+    .viewer:not([open])::backdrop {
+      opacity: 0;
+    }
+    @starting-style {
+      .viewer[open]::backdrop {
+        opacity: 0;
+      }
+    }
+    .viewer-tools button {
+      transition:
+        background-color 0.2s,
+        scale 0.16s var(--spring);
+    }
+    .viewer-tools button:active {
+      scale: 0.88;
+    }
+    .expand::after {
+      transition:
+        background-color 0.18s,
+        scale 0.22s var(--spring);
+    }
+    .expand:is(:hover, :focus-visible)::after {
+      scale: 1.12;
+    }
+    @keyframes inspect {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.95);
+      }
+    }
+  }
+</style>

@@ -1,0 +1,277 @@
+/* Each item enters in its own space, including links in the shared header and footer. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .home .wordmark {
+    animation: write-in 0.42s var(--out) backwards;
+  }
+  .home .wordmark img {
+    animation: stamp 0.52s var(--spring) backwards;
+  }
+  .home .site-header nav a {
+    animation: settle 0.42s var(--delay, 0.05s) var(--out) backwards;
+  }
+  .home .site-header nav a:nth-child(2) {
+    --delay: 0.1s;
+  }
+  .home .site-header nav a:nth-child(3) {
+    --delay: 0.15s;
+  }
+  .home .site-header nav a[aria-current]::before {
+    animation: marker 0.33s 0.24s var(--out) backwards;
+  }
+  .home .talk {
+    animation: button-in 0.44s 0.18s var(--spring) backwards;
+  }
+  .home [data-reveal='button'] {
+    animation: button-in 0.48s 0.16s var(--spring) backwards;
+  }
+  .home .intro .text-link {
+    --delay: 0.24s;
+  }
+  .home [data-reveal='link'] {
+    animation: write-in 0.5s var(--delay, 0.12s) var(--out) backwards;
+  }
+  .home [data-reveal='link'] .icon,
+  .home .talk .icon,
+  .home .primary .icon {
+    animation: point 0.38s calc(var(--delay, 0.12s) + 0.16s) var(--spring) backwards;
+  }
+
+  /* A dashed line draws across each new sheet without moving its contents. */
+  .home [data-reveal='rule'] {
+    position: relative;
+    border-top-color: transparent;
+  }
+  .home [data-reveal='rule']::before {
+    content: '';
+    position: absolute;
+    inset: -1px 0 auto;
+    border-top: 1.5px dashed #191a176e;
+    transform-origin: left;
+    pointer-events: none;
+    animation: rule 0.68s var(--out) backwards;
+  }
+  .home .site-footer::before {
+    border-top: 1.5px solid var(--ink);
+  }
+  .home .campus li + li::before {
+    border-top: 1px solid var(--line);
+  }
+
+  /* Each cover has its own animation. Type and controls can come in later. */
+  .home #projects-title span,
+  .home #campus-title,
+  .home #contact-title {
+    animation: headline 0.57s 0.045s var(--out) backwards;
+  }
+  .home [data-reveal='switch'] {
+    animation: unfold 0.5s 0.09s var(--spring) backwards;
+  }
+  .home .views .icon-grid {
+    animation: stamp 0.36s 0.16s var(--spring) backwards;
+  }
+  .home .views .icon-list {
+    animation: write-in 0.36s 0.23s var(--out) backwards;
+  }
+  .home .cover.is-placed {
+    animation: none;
+  }
+  .home .everlife .garden {
+    animation: garden-in 0.9s var(--out) backwards;
+  }
+  .home .everlife-title img {
+    animation: bloom 0.7s 0.08s var(--spring) backwards;
+  }
+  .home .tarot img:last-child {
+    animation: middle-card 0.52s var(--delay, 0s) var(--out) backwards;
+  }
+  .home .window-art svg {
+    animation: cursor-in 0.42s calc(0.3s + var(--delay, 0s)) var(--out) backwards;
+  }
+  .home [data-reveal='title'] span {
+    animation: headline 0.48s var(--delay, 0s) var(--out) backwards;
+  }
+  .home [data-reveal='title'] .icon {
+    animation: point 0.4s calc(0.12s + var(--delay, 0s)) var(--spring) backwards;
+  }
+  .home [data-reveal='copy'] {
+    animation: lift 0.54s calc(0.09s + var(--delay, 0s)) var(--out) backwards;
+  }
+  @media (max-width: 760px) {
+    .home .project {
+      --delay: 0s;
+    }
+  }
+
+  /* Location, campus badges, role names and affiliations arrive in sequence. */
+  .home [data-reveal='location'] {
+    animation: write-in 0.44s var(--out) backwards;
+  }
+  .home .icon-pin {
+    animation: drop-pin 0.48s var(--spring) backwards;
+  }
+  .home .campus a {
+    --delay: 0.16s;
+  }
+  .home .campus li:nth-child(2) {
+    --delay: 0.06s;
+  }
+  .home .campus li:nth-child(3) {
+    --delay: 0.12s;
+  }
+  .home [data-reveal='badge'] {
+    animation: stamp 0.5s var(--delay, 0s) var(--spring) backwards;
+  }
+  .home [data-reveal='role'] {
+    animation: write-in 0.5s calc(0.05s + var(--delay, 0s)) var(--out) backwards;
+  }
+  .home [data-reveal='organization'] {
+    animation: lift 0.48s calc(0.12s + var(--delay, 0s)) var(--out) backwards;
+  }
+
+  /* The highlighter follows the address, then the copy control clicks into place. */
+  .home #contact-title span {
+    display: inline-block;
+    animation: period 0.48s 0.19s backwards;
+  }
+  .home [data-reveal='email'] {
+    background-repeat: no-repeat;
+    animation:
+      write-in 0.46s 0.06s var(--out) backwards,
+      highlight 0.53s 0.26s var(--out) backwards;
+  }
+  .home .email .icon {
+    animation: point 0.38s 0.34s var(--spring) backwards;
+  }
+  .home [data-reveal='copy-button'] {
+    animation: stamp 0.45s 0.22s var(--spring) backwards;
+  }
+  .home [data-reveal='credit'] {
+    animation: appear 0.55s 0.06s backwards;
+  }
+  .home .socials a:first-child {
+    --delay: 0.08s;
+  }
+  .home .socials a + a {
+    --delay: 0.16s;
+  }
+  .home [data-reveal='top'] {
+    animation: lift 0.52s 0.2s var(--out) backwards;
+  }
+  .home .icon-up {
+    animation: rise 0.42s 0.29s var(--spring) backwards;
+  }
+
+  /* Ordinary CSS starts before the first paint. JS resets only offscreen items. */
+  .home [data-reveal='rule'].is-away::before,
+  .home .is-away:not([data-reveal='rule']):not(:focus-within) {
+    opacity: 0;
+    animation: none !important;
+  }
+  .home .is-away:not([data-reveal='rule']) * {
+    animation: none !important;
+  }
+  .home :is(a, button):focus-visible,
+  .home :is(a, button):focus-visible > :is(span, .icon, img),
+  .home .views:focus-within {
+    animation-delay: 0s !important;
+    animation-duration: 0s !important;
+  }
+
+  @keyframes rule {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes headline {
+    from {
+      opacity: 0;
+      clip-path: inset(0 -6% 100%);
+      translate: 0 0.55em;
+      rotate: -1.5deg;
+    }
+    to {
+      clip-path: inset(-15% -6%);
+    }
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      scale: 0.65 0.85;
+      translate: 0 8px;
+    }
+  }
+  @keyframes garden-in {
+    from {
+      scale: 1.14;
+    }
+  }
+  @keyframes bloom {
+    from {
+      opacity: 0;
+      rotate: -95deg;
+      scale: 0.35;
+    }
+  }
+  @keyframes middle-card {
+    from {
+      opacity: 0;
+      translate: 0 21%;
+      scale: 0.92;
+    }
+  }
+  @keyframes cursor-in {
+    from {
+      opacity: 0;
+      translate: 54% 35%;
+    }
+  }
+  @keyframes drop-pin {
+    from {
+      opacity: 0;
+      translate: 0 -18px;
+      rotate: -24deg;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+
+  @keyframes write-in {
+    from {
+      opacity: 0;
+      translate: -17px 0;
+    }
+  }
+  @keyframes settle {
+    from {
+      opacity: 0;
+      translate: 0 -14px;
+    }
+  }
+  @keyframes marker {
+    from {
+      transform: rotate(-3deg) scaleX(0);
+    }
+  }
+  @keyframes button-in {
+    from {
+      opacity: 0;
+      translate: 0 13px;
+      rotate: -4deg;
+      scale: 0.86;
+    }
+  }
+  @keyframes point {
+    from {
+      opacity: 0;
+      translate: -8px 4px;
+      scale: 0.66;
+    }
+  }
+}

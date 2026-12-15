@@ -1,9 +1,73 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Screenshots from '../../components/Screenshots.astro';
+import Icon from '../../components/Icon.astro';
 import { getProjects } from '../../lib/projects';
-export async function getStaticPaths(){return (await getProjects()).map(project=>({params:{slug:project.slug},props:{project}}));}
-const { project }=Astro.props;
-const { Content }=await render(project.entry);
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, i) => {
+    const { slug, title } = projects[(i + 1) % projects.length];
+    return { params: { slug: project.slug }, props: { project, next: { slug, title } } };
+  });
+}
+const { project, next } = Astro.props;
+const { Content } = await render(project.entry);
 ---
-<BaseLayout title={project.title}><article class="case-detail wrap"><a class="mono" href="/case-studies/">← All case studies</a><p class="hand">{project.eyebrow}</p><h1>{project.title}</h1><p class="case-summary">{project.summary}</p><div class="case-meta mono"><span>{project.year}</span><span>{project.role}</span><span>{project.status}</span></div><img class="case-hero-image" src={project.media.src} alt={project.media.alt} width={project.media.width} height={project.media.height}/><div class="case-actions"><a class="primary-button mono" href={project.liveUrl}>Open live ↗</a>{project.showSource&&<a class="project-link mono" href={project.sourceUrl}>View source ↗</a>}</div><div class="prose"><Content/></div></article></BaseLayout>
+
+<BaseLayout title={project.title} description={project.summary}>
+  <article class="case-detail wrap">
+    <a class="text-link back" href="/case-studies/">
+      <Icon name="back" size={17} /> All work
+    </a>
+    <div class="case-header">
+      <div>
+        <p class="mono">
+          {project.eyebrow} / {project.year}
+        </p>
+        <h1>{project.title}</h1>
+        <p class="case-summary">{project.summary}</p>
+        <div class="actions">
+          <a class="button primary" href={project.liveUrl}>
+            {project.liveUrl === '/' ? 'View homepage' : 'Open live site'}{' '}
+            <Icon name="diagonal" size={18} />
+          </a>
+          {project.showSource && project.sourceUrl && (
+            <a class="text-link" href={project.sourceUrl}>
+              <Icon name="github" /> View source
+            </a>
+          )}
+        </div>
+      </div>
+      <div class="case-art" style={`--art: art-${project.slug}`}>
+        <img
+          src={project.media.src}
+          alt={project.media.alt}
+          width={project.media.width}
+          height={project.media.height}
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+    <dl class="case-notes">
+      <div>
+        <dt class="mono">My role</dt>
+        <dd>{project.role}</dd>
+      </div>
+      <div>
+        <dt class="mono">Highlights</dt>
+        <dd>{project.highlights.join(' · ')}</dd>
+      </div>
+    </dl>
+    <div class="prose">
+      <Content />
+    </div>
+    <a class="next-project" href={`/case-studies/${next.slug}/`}>
+      <span class="mono">Next case study</span>
+      <strong>
+        {next.title} <Icon name="next" size={32} />
+      </strong>
+    </a>
+  </article>
+  <Screenshots />
+</BaseLayout>
