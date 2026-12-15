@@ -51,7 +51,6 @@ const projects = defineCollection({
     liveUrl: z.url(),
     sourceUrl: z.url().optional(),
     sourceVisibility: z.enum(['public', 'private']),
-    accent: z.enum(['cyan', 'violet']),
     order: z.number().int().min(1),
     highlights: z.array(z.string().max(100)).min(1).max(8),
     media: z.object({

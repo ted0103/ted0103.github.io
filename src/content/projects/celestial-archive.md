@@ -1,28 +1,25 @@
 ---
 slug: celestial-archive
 title: Celestial Archive
-eyebrow: Flagship System
-summary: A bilingual, local-first 78-card tarot reflection experience designed as a calm and private space across mobile and desktop.
+eyebrow: Bilingual tarot app
+summary: A deck of 78 tarot cards for private reflection, with readings in English and Chinese.
 year: 2026
 role: Product, development, and visual direction
 status: Live
 liveUrl: https://ted0103.github.io/celestial-archive/
 sourceUrl: https://github.com/ted0103/celestial-archive
 sourceVisibility: public
-accent: violet
-order: 1
+order: 2
 highlights:
   - Complete 78-card system
   - Bilingual experience
   - Local-first privacy
   - Web, Android, and offline access
 media:
-  src: /projects/celestial-archive-named-cover.png
-  alt: Celestial Archive wordmark above a laptop showing its bilingual gateway
-  width: 1254
-  height: 1254
-  caption: A branded device mockup featuring the project interface.
-  position: center
+  src: /projects/celestial-home.webp
+  alt: The bilingual Celestial Archive opening screen with a gold moon and a paper bird
+  width: 1440
+  height: 900
 ---
 
 ## The Problem
@@ -49,7 +46,7 @@ The experience begins with a short opening sequence, then moves into clear rooms
 
 ## The Technical System
 
-The project combines a complete 78-card system with bilingual interaction, responsive layouts, optional gesture input, and an offline package. Readings remain on the user’s device unless they deliberately save or export them.
+The project combines a complete 78-card system with bilingual interaction, responsive layouts, optional gesture input, and an offline package. The core readings work offline. The optional AI reflection asks for permission before sending selected context and drawn cards. The written question stays on the device.
 
 The web release is static and installable. The Android package uses a Trusted Web Activity, while the offline package preserves a direct browser route for people who prefer not to install anything.
 
@@ -60,7 +57,7 @@ The web release is static and installable. The Android package uses a Trusted We
 
 ## The Challenge
 
-The hardest balance was keeping the experience cinematic without letting atmosphere obscure navigation. That meant giving experimental interactions a dependable fallback and treating privacy and accessibility as part of the product language—not as footnotes.
+The hand ritual asks people to control the cards with gestures. If the camera is unavailable, or someone simply prefers to tap, they can still shuffle, draw and read the same cards.
 
 ## What I Learned
 

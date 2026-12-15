@@ -1,0 +1,254 @@
+---
+const rows = [
+  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2],
+  [1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5],
+  [1.8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.2],
+  [2.3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.7],
+  [1.5, 1.3, 1.2, 6, 1, 1, 1, 1],
+];
+---
+
+<div class="desk" data-desk data-reveal>
+  <button
+    type="button"
+    class="computer"
+    aria-label="Say hello to the computer"
+    aria-pressed="false"
+    disabled
+  >
+    <svg
+      viewBox="0 0 550 440"
+      fill="none"
+      stroke="#191a17"
+      stroke-width="4.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <defs>
+        <pattern
+          id="shade"
+          width="5"
+          height="5"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(20)"
+        >
+          <circle cx="2" cy="2" r=".95" stroke="none" fill="#231a11" opacity=".45" />
+        </pattern>
+        <pattern id="scan" width="5" height="5" patternUnits="userSpaceOnUse">
+          <path d="M0 2.5h5" stroke="#14176b" stroke-width="1" opacity=".21" />
+        </pattern>
+        <path
+          id="heart"
+          d="M0 6h6V0h12v6h6v6h6V6h6V0h12v6h6v18h-6v6h-6v6h-6v6h-6v6h-6v-6h-6v-6h-6v-6H6v-6H0Z"
+        />
+        <clipPath id="crt">
+          <use href="#glass" />
+        </clipPath>
+        <path id="shine" d="M0-24Q2-4 18 0 2 3 0 24-3 4-18 0-3-3 0-24Z" />
+      </defs>
+      <!-- The desktop and trailing mouse cord -->
+      <path
+        class="desk-shadow"
+        d="M41 331q119-38 242-39c104-5 184 10 187 30s-85 39-200 57q-53 3-163-21Q31 347 41 331"
+        fill="#191a17"
+        stroke="none"
+      />
+      <path
+        class="mouse-cord"
+        pathLength="1"
+        d="M402 268c86 38 110-64 77-51-37 14 58 80 9 109-22 13-54 5-77 10"
+        stroke-width="5.5"
+      />
+      <path class="keyboard-cord" pathLength="1" d="M118 292q-36 0-36 35t73 20" stroke-width="5.5" />
+      <g class="monitor">
+        <!-- Foot and side panel -->
+        <path d="m157 288 2 23q0 8 10 10l182 19q7 1 17-4l60-32q6-3 6-9v-29" fill="#b3a690" />
+        <path d="m159 299 197 18v23l-188-19q-9-1-9-9Z" fill="#e1d4b8" />
+        <path
+          d="m165 68 190-22q10-1 21 4l62 30q14 7 14 23l-5 169q0 14-13 20l-69 32-204-41Z"
+          fill="#cabb9e"
+        />
+        <path d="M446 97 390 81l-11 196-23 47 78-32q13-6 13-20l5-169Z" fill="url(#shade)" stroke="none" />
+        <path d="M375 59q13 37 11 78l-3 136q0 24-9 44" stroke-width="2.5" />
+        {Array.from({ length: 7 }, (_, i) => (
+          <path d={`M${397 + i * 7} ${95 + 2.4 * i}l-1 46`} stroke-width="3.8" />
+        ))}
+        {Array.from({ length: 6 }, (_, i) => (
+          <path d={`M397 ${256 + i * 6}l35 -13`} stroke-width="3.2" />
+        ))}
+        <path
+          d="m160 67 191-21q23-1 23 24l-4 233q0 25-25 22l-190-21q-21-2-21-23l1-189q0-23 25-25Z"
+          fill="#fff3d8"
+        />
+        <path
+          d="m139 276 188 18q27 3 30-23l7-213q7 4 6 17l-4 225q0 23-21 21l-192-21q-15-2-14-24Z"
+          fill="#ebdabc"
+          stroke="none"
+        />
+        <!-- Bezel and glass -->
+        <path
+          d="M152 108q0-23 21-24l156-14q26-3 26 24l-2 128q0 23-23 22l-158-7q-21-1-21-22Z"
+          fill="#cdbb9d"
+          stroke-width="3.6"
+        />
+        <path
+          d="m154 105 10 21 154-27 32-19q-5-9-21-7L173 87q-17 2-19 18Z"
+          fill="url(#shade)"
+          stroke="none"
+        />
+        <path d="M154 224q0 10 21 11l154 7q16 1 20-10l-17-25-153-3Z" fill="#fffcef" stroke="none" />
+        <path
+          d="M165 126q1-26 25-29 57-9 117-8 27 1 30 25 4 38 0 83-2 22-27 23-65 2-119-4-25-2-26-23-3-32 0-67Z"
+          fill="#191a17"
+        />
+        <g class="display">
+          <g fill="#4669f9" stroke="#162061" stroke-width="2">
+            <path
+              id="glass"
+              d="M170 129q1-23 24-26 64-9 113-8 22 1 24 24 5 46 0 77-2 17-24 18-56 3-115-4-19-2-21-21-3-32-1-60Z"
+            />
+          </g>
+          <use href="#glass" style="fill:url(#scan)" stroke="none" />
+          <path d="M182 138q-1-20 14-22l15-2" stroke="#fff" stroke-width="4" opacity=".6" />
+          <path d="M312 199q9-2 8-14" stroke="#fff" stroke-width="3" opacity=".4" />
+          <g class="expression">
+            <g class="eyes" fill="#fffced" stroke="none">
+              <rect x="214" y="132" width="13" height="27" rx="6.5" />
+              <rect x="269" y="130" width="14" height="28" rx="7" />
+            </g>
+            <g class="love" fill="#ff8eac" stroke-width="4">
+              <use href="#heart" transform="translate(201 129) scale(.7)" />
+              <use href="#heart" transform="translate(257 127) scale(.72)" />
+            </g>
+            <path d="M227 171q20 28 43-1" stroke="#fffced" stroke-width="6.5" />
+            <path d="M199 168h11m77-2h12" stroke="#ffa3ae" stroke-width="8" />
+          </g>
+          <g clip-path="url(#crt)" stroke="none">
+            <path class="reflection" d="M65 90h22L24 220H2Zm34 0h8L44 220h-8Z" fill="white" opacity=".24" />
+          </g>
+        </g>
+        <!-- Power lamp, drive and sticker -->
+        <rect
+          class="power"
+          x="154"
+          y="253"
+          width="21"
+          height="12"
+          rx="4"
+          transform="rotate(4 154 253)"
+          fill="#73da86"
+          stroke-width="3"
+        />
+        <path d="m243 269 94 7" stroke-width="10" />
+        <path d="m316 291 22 2" stroke-width="4" />
+        <path d="m170 281 15 1m-8-8 1 15" stroke-width="2.8" />
+        <g transform="translate(406 197) rotate(10) skewY(-19) scale(.85)">
+          <path
+            d="M0-29 8-9l22 1L13 6l5 22L0 16l-19 12 6-22L-30-8l21-1Z"
+            fill="#ffce42"
+            stroke="#fffef8"
+            stroke-width="9"
+          />
+          <path d="M0-29 8-9l22 1L13 6l5 22L0 16l-19 12 6-22L-30-8l21-1Z" fill="#ffce42" stroke-width="3" />
+          <path d="M-5-2v4m10-4v4" stroke-width="3.5" />
+        </g>
+      </g>
+      <!-- Individually drawn keys on a sloping deck -->
+      <g class="keyboard">
+        <path d="m67 366 73-42 213 23-1 11q0 4-6 8l-70 48q-4 3-12 2L74 388q-8-1-8-8Z" fill="#c5b69c" />
+        <path
+          d="m70 364 62-37q7-5 14-4l200 21q12 2 4 8l-75 48q-6 4-13 3L69 375q-9-2 1-11Z"
+          fill="#fff5db"
+        />
+        <path d="M270 403v11" stroke-width="2.8" />
+        <g transform="matrix(1 .119 -1.06 .67 142 327)" stroke-width="2.4">
+          {rows.map((row, r) =>
+            row.map((width, k) => (
+              <rect
+                x={row.slice(0, k).reduce((sum, n) => sum + n, 0) * 14}
+                y={r * 13}
+                width={width * 14 - 1.6}
+                height="10.5"
+                rx="2.6"
+                fill={r === 4 && k === 3 ? '#5177ff' : r === 0 && k === 0 ? '#f98d86' : '#f2e6c9'}
+              />
+            )),
+          )}
+        </g>
+      </g>
+      <!-- Mouse -->
+      <g class="mouse">
+        <path d="M367 362q12-23 36-31 33-10 41 12 5 17-23 35-21 14-47 2-12-5-7-18Z" fill="#c5b69c" />
+        <path d="M366 365q14-28 42-35 26-7 32 9-7 21-37 35-25 6-37-9Z" fill="#fff3d8" stroke-width="3" />
+        <path d="m384 344 36 18m-17-10 22-19" stroke-width="3.4" />
+      </g>
+      <!-- Coffee -->
+      <g class="cup">
+        <g transform="rotate(-4 80 287)">
+          <path d="M57 260C10 229 11 303 51 298l1-14c-20 3-21-25 1-12Z" fill="#ffca41" />
+          <path d="m44 246 4 60q3 22 41 20 35-1 36-23l2-57Z" fill="#ffcf43" />
+          <path d="M122 258q-2 59-71 50 7 19 40 16 33-3 32-25Z" fill="url(#shade)" stroke="none" />
+          <ellipse cx="85.5" cy="246" rx="41.5" ry="12.5" fill="#fff1c2" />
+          <ellipse cx="86" cy="249" rx="32" ry="7" fill="#392715" stroke="none" />
+          <path d="m75 278-12 8 12 8m23-16 11 8-11 8m-16 4 9-24" stroke-width="3.6" />
+        </g>
+        <g class="steam" stroke-width="3.5">
+          <path d="M74 223c-16-16 15-24-1-42m20 40c-11-9 10-17 3-27" />
+        </g>
+      </g>
+      <!-- Margin doodles -->
+      <g class="floating-heart" transform="translate(441 24) rotate(11 27 24)">
+        <use href="#heart" fill="#ff849d" stroke-width="3.5" />
+        <path d="M9 17v-6h6" stroke="white" stroke-width="3.5" />
+      </g>
+      <g class="spark spark-left">
+        <use
+          href="#shine"
+          transform="translate(66 108) rotate(-10) scale(1.18)"
+          fill="#ffd139"
+          stroke-width="3.1"
+        />
+        <use href="#shine" transform="translate(94 134) scale(.55)" fill="#191a17" />
+      </g>
+      <g class="spark spark-right">
+        <use
+          href="#shine"
+          transform="translate(504 156) rotate(8) scale(1.04)"
+          fill="#ffce43"
+          stroke-width="3.4"
+        />
+      </g>
+      <path class="rays" d="M126 47q-7-13-12-17m30 10-3-22m20 20 7-13" stroke-width="5" />
+      <path
+        class="marks"
+        d="m479 109 15-9m-9 21 20-2M35 194h13m-6-7v14m226-180h14m-7-7v15"
+        stroke-width="3.5"
+      />
+      <g class="confetti" stroke-width="4">
+        {['heart', 'shine', 'heart', 'shine', 'heart', 'shine'].map((shape, i) => (
+          <g>
+            <use
+              href={`#${shape}`}
+              fill={i % 2 ? '#ffcf44' : '#ff88ab'}
+              transform={shape === 'heart' ? 'scale(.56) translate(-27 -24)' : 'scale(.82)'}
+            />
+          </g>
+        ))}
+      </g>
+    </svg>
+  </button>
+  <span class="desk-label hand" aria-hidden="true">
+    <svg
+      viewBox="0 0 50 57"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path pathLength="1" d="M41 52C13 44 1 26 12 20c20-10 18 26 2 14C6 28 5 12 11 4m-8 6L12 3l3 11" />
+    </svg>
+    <span>click me!</span>
+  </span>
+</div>

@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-08-01T09:41:03Z",
+  "generatedAt": "2026-12-14T14:47:10.019Z",
   "projects": {
-    "questmark": {
+    "everlife": {
       "language": "TypeScript"
     },
     "celestial-archive": {
-      "language": "HTML"
+      "language": "JavaScript"
     },
     "teds-personal-portfolio": {
-      "language": "CSS"
+      "language": "Astro"
     }
   }
 }

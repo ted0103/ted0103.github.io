@@ -1,0 +1,160 @@
+.bio,
+.about-section {
+  display: grid;
+  gap: 8%;
+  padding-block: clamp(60px, 6vw, 94px);
+}
+.bio {
+  grid-template-columns: 1.25fr 0.85fr;
+  align-items: center;
+}
+.bio h1 {
+  margin: 12px 0 25px;
+  letter-spacing: -0.065em;
+}
+.bio h1 span {
+  color: var(--blue);
+}
+.bio .mono {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.bio > div > p:not(.mono),
+.practice > p {
+  font-size: clamp(1.08rem, 1.4vw, 1.21rem);
+  margin: 0 0 18px;
+}
+.education {
+  background: #ffe697;
+  padding: clamp(28px, 3vw, 50px);
+  rotate: 2deg;
+  margin-right: 10px;
+  position: relative;
+  border: 1.7px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 4px 5px var(--ink);
+}
+.education::before {
+  content: '';
+  position: absolute;
+  inset: -15px 31% auto;
+  height: 34px;
+  rotate: -6deg;
+  background: #9abaf3c9;
+}
+.education img {
+  position: absolute;
+  right: 12px;
+  bottom: -23px;
+  rotate: 12deg;
+}
+.education h2 {
+  font-size: clamp(1.45rem, 2.25vw, 2rem);
+  margin: 14px 0 8px;
+  line-height: 1.12;
+}
+.education ul {
+  padding: 15px 0 0;
+  margin-top: 19px;
+  border-top: 1px dashed;
+  list-style: none;
+}
+.education li::before {
+  content: '✦';
+  margin-right: 10px;
+}
+.about-section {
+  border-top: 1px dashed #191a1790;
+  grid-template-columns: 0.52fr 1fr;
+}
+.roles details + details {
+  border-top: 1px solid var(--line);
+}
+.roles details:first-child summary {
+  padding-top: 0;
+}
+.roles summary,
+.role-title {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.roles summary {
+  cursor: pointer;
+  list-style: none;
+  padding-block: 24px;
+  justify-content: space-between;
+}
+.roles summary:hover,
+.roles details[open] summary .icon {
+  color: var(--blue);
+}
+.roles summary::-webkit-details-marker {
+  display: none;
+}
+.roles .icon {
+  transition: rotate 0.2s;
+}
+.roles details[open] .icon {
+  rotate: 45deg;
+}
+.role-title strong {
+  display: block;
+  font-size: 1.25rem;
+  letter-spacing: -0.04em;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+.role-title small {
+  display: block;
+  color: var(--body);
+  margin-top: 4px;
+}
+.roles ul {
+  padding: 0 0 18px 92px;
+  color: var(--body);
+}
+.roles li {
+  margin-bottom: 8px;
+}
+.practice a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: #2c47c7;
+}
+.practice dl {
+  display: grid;
+  margin-top: 32px;
+  gap: 22px;
+}
+.practice dt {
+  margin-bottom: 5px;
+  color: #354cc3;
+}
+@media (max-width: 760px) {
+  .bio,
+  .about-section {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-block: 44px;
+  }
+  .education {
+    margin: 10px 7px 15px;
+  }
+  .roles summary,
+  .role-title {
+    gap: 12px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+  .role-title img {
+    width: 40px;
+  }
+  .role-title strong {
+    font-size: 1.08rem;
+  }
+  .roles ul {
+    padding-left: 20px;
+  }
+}

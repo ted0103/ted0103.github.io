@@ -1,0 +1,126 @@
+---
+import Icon from './Icon.astro';
+import { getProjects } from '../lib/projects';
+
+interface Props {
+  home?: boolean;
+}
+const { home = false } = Astro.props;
+const projects = await getProjects();
+const Heading = home ? 'h2' : 'h1';
+const ProjectHeading = home ? 'h3' : 'h2';
+---
+
+<section
+  id="work"
+  tabindex="-1"
+  class:list={['wrap projects', { catalog: !home }]}
+  aria-labelledby="projects-title"
+  data-reveal="rule"
+>
+  <header class:list={['project-heading', { arrived: !home }]}>
+    <Heading id="projects-title" data-reveal="heading">
+      <Icon name="spark" size={38} />
+      <span>{home ? 'Selected work' : 'Case studies'}</span>
+    </Heading>
+    <div class="views" role="group" aria-label="Project layout" data-reveal="switch" hidden>
+      {(['grid', 'list'] as const).map((view) => (
+        <button
+          type="button"
+          data-view={view}
+          aria-pressed={view === 'grid'}
+          title={view === 'grid' ? 'Grid view' : 'List view'}
+          aria-label={view === 'grid' ? 'Grid view' : 'List view'}
+        >
+          <Icon name={view} size={19} />
+        </button>
+      ))}
+    </div>
+  </header>
+  <div class="projects-list" data-layout="grid">
+    {projects.map((project) => (
+      <article class:list={['project', { arrived: !home }]}>
+        <div class="project-main">
+          <div
+            class:list={['cover', project.slug]}
+            style={`--art: art-${project.slug}`}
+            aria-hidden="true"
+            data-reveal="cover"
+          >
+            {project.slug === 'everlife' ? (
+              <>
+                <img class="garden" src="/projects/everlife-garden.webp" alt="" width="1000" height="563" />
+                <div class="fireflies" data-reveal="art">
+                  {Array.from({ length: 6 }, () => (
+                    <i />
+                  ))}
+                </div>
+                <div class="everlife-title" data-reveal="art">
+                  <img src="/projects/everlife-mark.svg" alt="" width="42" height="42" />
+                  Everlife
+                </div>
+              </>
+            ) : project.slug === 'celestial-archive' ? (
+              <div class="tarot" data-reveal="art">
+                {['star', 'sun', 'moon'].map((card) => (
+                  <img src={`/projects/celestial-${card}.webp`} alt="" width="420" height="630" />
+                ))}
+              </div>
+            ) : project.slug === 'teds-personal-portfolio' ? (
+              <div class="window-art" data-reveal="art">
+                <div class="window-bar">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </div>
+                <span>Just_Ted</span>
+                <img src="/favicon.svg" width="54" height="54" alt="" />
+                <svg
+                  viewBox="0 0 36 43"
+                  fill="#fff"
+                  stroke="#191a17"
+                  stroke-width="2.3"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 2v33l9-9 7 14 7-4-7-13 13-1z" />
+                </svg>
+              </div>
+            ) : (
+              <img
+                class="garden"
+                src={project.media.src}
+                alt=""
+                width={project.media.width}
+                height={project.media.height}
+              />
+            )}
+          </div>
+          <div class="project-copy">
+            <ProjectHeading id={project.slug}>
+              <a class="project-title" href={`/case-studies/${project.slug}/`} data-reveal="title">
+                <span>{project.title}</span> <Icon name="diagonal" />
+              </a>
+            </ProjectHeading>
+            <p data-reveal="copy">{project.summary}</p>
+          </div>
+        </div>
+        {!home && (
+          <div class="project-extras">
+            <a
+              class="text-link"
+              aria-label={project.liveUrl === '/' ? 'Portfolio homepage' : `Live site for ${project.title}`}
+              href={project.liveUrl}
+            >
+              {project.liveUrl === '/' ? 'Homepage' : 'Live site'} <Icon name="diagonal" size={15} />
+            </a>
+            {project.showSource && project.sourceUrl && (
+              <a class="text-link" aria-label={`Source for ${project.title}`} href={project.sourceUrl}>
+                Source <Icon name="github" size={18} />
+              </a>
+            )}
+          </div>
+        )}
+      </article>
+    ))}
+  </div>
+</section>

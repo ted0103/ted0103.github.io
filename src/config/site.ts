@@ -6,18 +6,18 @@ export const site = {
   email: 'tedhangtan@gmail.com',
   instagram: 'https://www.instagram.com/_hwalker_1/',
   github: 'https://github.com/ted0103',
-  availability: 'Open to meaningful collaborations',
+  availability: 'Open to collaborations',
   navigation: [
-    { label: 'Home', href: '/', icon: '★' },
-    { label: 'About', href: '/about/', icon: '●' },
-    { label: 'Case Study', href: '/projects/', icon: '▦' },
+    { label: 'Home', href: '/' },
+    { label: 'Work', href: '/case-studies/' },
+    { label: 'About', href: '/about/' },
   ],
   featuredRepositories: [
     {
-      slug: 'questmark',
+      slug: 'everlife',
       owner: 'ted0103',
-      repo: 'questmark',
-      snapshotKey: 'questmark',
+      repo: 'everlife',
+      snapshotKey: 'everlife',
       showSource: true,
     },
     {
